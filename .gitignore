@@ -6,3 +6,6 @@
 
 # Secrets
 .env
+
+# Chromadb
+*/chroma_db/

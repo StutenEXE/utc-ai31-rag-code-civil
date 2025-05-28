@@ -18,6 +18,7 @@ Pour faire fonctionner le projet, vous aurez besoin d'installer des bibliothèqu
 ```
 python -m pip install langchain-core langchain langchain-google-genai -U langchain-community chromadb
 python -m pip install pylegifrance
+python -m pip install bs4
 ```
 
 ## Ressources utiles
