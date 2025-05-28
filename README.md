@@ -16,3 +16,13 @@ Nous choisissons de créer un RAG capable de répondre à des questions en citan
 - [API Legifrance](https://piste.gouv.fr/index.php?option=com_apiportal&view=apitester&usage=api&apitab=tests&apiName=L%C3%A9gifrance&apiId=7e5a0e1d-ffcc-40be-a405-a1a5c1afe950&managerId=3&type=rest&apiVersion=2.4.2&Itemid=179&swaggerVersion=2.0&lang=fr)
 - [Les données juridiques](https://www.dila.premier-ministre.gouv.fr/services/repertoire-des-informations-publiques/les-donnees-juridiques)
 - [Librairie Python pour appelle l'API Legifrance](https://github.com/pylegifrance/pylegifrance)
+
+## Organisation des secrets 
+
+Afin de protéger les secrets de l'application, nous ne partageons pas le fichier `.env` les stockant. 
+Ce fichier doit être créé à la **racine du projet** et doit contenir les informations suivantes :
+
+```env
+LEGI_API_KEY=api_key
+GEMINI_API_KEY=api_key
+```

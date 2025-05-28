@@ -1,0 +1,8 @@
+# Environnements de developpement
+.idea
+
+# Environnement virtuel python
+.venv
+
+# Secrets
+.env
