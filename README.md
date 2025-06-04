@@ -61,6 +61,7 @@ python -m pip install pypdf
 - [API Legifrance](https://piste.gouv.fr/index.php?option=com_apiportal&view=apitester&usage=api&apitab=tests&apiName=L%C3%A9gifrance&apiId=7e5a0e1d-ffcc-40be-a405-a1a5c1afe950&managerId=3&type=rest&apiVersion=2.4.2&Itemid=179&swaggerVersion=2.0&lang=fr)
 - [Les données juridiques](https://www.dila.premier-ministre.gouv.fr/services/repertoire-des-informations-publiques/les-donnees-juridiques)
 - [Librairie Python pour appelle l'API Legifrance](https://github.com/pylegifrance/pylegifrance)
+- [Retrievers Chroma](https://python.langchain.com/v0.1/docs/modules/data_connection/retrievers/)
 
 ## Organisation des secrets
 
