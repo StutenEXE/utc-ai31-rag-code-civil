@@ -61,11 +61,11 @@ for article in root.findall("article"):
 gemini_embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
 
 # Sauvegarde - Prends du temps
-# vectorstore = Chroma.from_documents(
-#     documents=docs,
-#     embedding=gemini_embeddings,
-#     persist_directory="./chroma_db",
-# )
+vectorstore = Chroma.from_documents(
+    documents=docs,
+    embedding=gemini_embeddings,
+    persist_directory="./chroma_db",
+)
 
 # Chargement a partir du disque
 vectorstore_disk = Chroma(
