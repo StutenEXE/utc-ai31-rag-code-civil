@@ -8,4 +8,4 @@
 .env
 
 # Chromadb
-*/chroma_db/
+chroma_db
