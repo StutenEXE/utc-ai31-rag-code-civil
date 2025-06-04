@@ -5,7 +5,7 @@
 .venv
 
 # Secrets
-**/.env
+.env
 
 # Chromadb
 */chroma_db/
