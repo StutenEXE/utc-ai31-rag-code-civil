@@ -1,5 +1,6 @@
 # Environnements de developpement
 .idea
+__pycache__
 
 # Environnement virtuel python
 .venv
