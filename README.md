@@ -90,3 +90,7 @@ python -m streamlit run app.py
 
 ## todo
 - support du markdown par streamlit
+- tester différentes valeurs pour le top-p et la température
+- créer un script de creation du corpus et de la db
+- tester différents types de retreivers (Clément)
+- tester différents types d'embeddings (Estelle)
