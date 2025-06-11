@@ -54,6 +54,7 @@ python -m pip install langchain-core langchain langchain-google-genai -U langcha
 python -m pip install pylegifrance
 python -m pip install bs4
 python -m pip install pypdf
+python -m pip install streamlit
 ```
 
 ## Ressources utiles
@@ -70,4 +71,15 @@ Ce fichier doit être créé à la **racine du projet** et doit contenir les inf
 ```env
 LEGI_API_KEY=api_key
 GEMINI_API_KEY=api_key
+```
+## Lancer l'application streamlit
+Se placer à la racine du projet, dans un terminal :
+```
+streamlit run app.py
+```
+
+ou 
+
+```
+python -m streamlit run app.py
 ```
