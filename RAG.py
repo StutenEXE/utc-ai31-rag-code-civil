@@ -6,6 +6,14 @@ from langchain_community.vectorstores.chroma import Chroma
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 
+def load_chroma_db(embedding_function):
+    vectorstore_disk = Chroma(
+        persist_directory="./chroma_db",       # Directory of db
+        embedding_function=embedding_function   # Embedding model
+    )
+
+    return vectorstore_disk
+
 # Loading secrets
 dotenv.load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
@@ -16,10 +24,9 @@ llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash", top_p=0.1, temperature=0.
 
 # Chargement a partir du retreiver à partir de la base de données Chroma
 gemini_embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
-vectorstore_disk = Chroma(
-    embedding_function=gemini_embeddings,
-    persist_directory="./chroma_db",
-)
+
+vectorstore_disk = load_chroma_db(gemini_embeddings)
+
 retriever = vectorstore_disk.as_retriever(search_kwargs={'k': 10})
 
 # Création du prompt pour le modèle LLM
