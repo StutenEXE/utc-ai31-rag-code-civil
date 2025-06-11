@@ -57,7 +57,7 @@ Pour faire fonctionner le projet, vous aurez besoin d'installer des bibliothèqu
 
 ```
 python -m pip install langchain-core langchain langchain-google-genai -U langchain-community chromadb
-python -m pip install bs4 pypdf streamlit
+python -m pip install bs4 pypdf streamlit torch sacrebleu rouge_score bert_score transformers nltk
 ```
 
 ### Organisation des secrets
