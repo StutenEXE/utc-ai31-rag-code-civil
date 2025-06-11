@@ -1,5 +1,4 @@
 import os
-
 import dotenv
 from langchain.chains.retrieval_qa.base import RetrievalQA
 from langchain_community.vectorstores.chroma import Chroma
