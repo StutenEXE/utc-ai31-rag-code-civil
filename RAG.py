@@ -6,14 +6,15 @@ from langchain_community.vectorstores.chroma import Chroma
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 
-
+# Loading secrets
 dotenv.load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 os.environ["GOOGLE_API_KEY"] = GEMINI_API_KEY
 
+# Initialisation du modèle LLM
 llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash", top_p=0.1, temperature=0.1)
 
-# Chargement a partir du disque
+# Chargement a partir du retreiver à partir de la base de données Chroma
 gemini_embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
 vectorstore_disk = Chroma(
     embedding_function=gemini_embeddings,
@@ -21,6 +22,7 @@ vectorstore_disk = Chroma(
 )
 retriever = vectorstore_disk.as_retriever(search_kwargs={'k': 10})
 
+# Création du prompt pour le modèle LLM
 PROMPT_TEMPLATE = PromptTemplate.from_template("""Tu es un conseiller juridique spécialisé dans le droit français, plus particulièrement le droit civil.
 Tu vas répondre à des demandes sur le Code Civil français.
 Si tu ne connais pas la réponse, tu réponds "Je ne sais pas".
@@ -31,6 +33,7 @@ Voici les articles pertinents du Code Civil français :
 Repond à la demande :
 """)
 
+# Création de la chaîne de question-réponse avec le modèle LLM et le retriever
 qa = RetrievalQA.from_chain_type(
     llm=llm,
     chain_type="stuff",
@@ -39,6 +42,7 @@ qa = RetrievalQA.from_chain_type(
     return_source_documents=True,
 )
 
+# Fonction pour interroger le RAG avec une requête
 def interroger_RAG(requete):
     res = qa.invoke({'query': requete})
     return res['result']
