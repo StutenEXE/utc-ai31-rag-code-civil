@@ -111,7 +111,7 @@ class RAGEvaluator:
                 "Lower values indicate better predictability. Score : {v:.4f} [1, inf[ "
                 "https://medium.com/@shubhamsd100/understanding-perplexity-in-language-models-a-detailed-exploration-2108b6ab85af"
             ),
-            "Diversity": "Diversity measures the uniqueness of bigrams in the generated output. Higher values indicate more diverse and varied output (we want lower). Score : {v:.4f} [0, 1] (?)"
+            "Diversity": "Diversity measures the uniqueness of bigrams in the generated output. Higher values indicate more diverse and varied output (we want lower). Score : {v:.4f} [0, 1] (?)",
         }
         print("===== EVALUATION RAG =====")
         bert_passed = False
@@ -120,11 +120,13 @@ class RAGEvaluator:
                 if bert_passed:
                     continue
                 bert_passed = True
-                print(metric_explanations["BERT"].format(
-                    bert_p=metrics["BERT P"],
-                    bert_r=metrics["BERT R"],
-                    bert_f1=metrics["BERT F1"]
-                ))
+                print(
+                    metric_explanations["BERT"].format(
+                        bert_p=metrics["BERT P"],
+                        bert_r=metrics["BERT R"],
+                        bert_f1=metrics["BERT F1"],
+                    )
+                )
             else:
                 print("Metric:", metric_name)
                 print(metric_explanations[metric_name].format(v=value))
