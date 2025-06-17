@@ -16,7 +16,7 @@ embedding_function = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
 
 # parser le XML
 try:
-    tree = ET.parse('./corpus/corpus_code_civil.xml')
+    tree = ET.parse("./corpus/corpus_code_civil.xml")
     corpus = tree.getroot()
     print("Le XML est valide.")
 except ET.ParseError as e:
@@ -33,13 +33,16 @@ for article in corpus:
     section = article.find("section").text
     contenu = article.find("contenu").text
 
-    new_doc = Document(page_content="Article " + numero + " : " + contenu, metadata={
-        "numero": numero,
-        "titre": titre,
-        "livre": livre,
-        "chapitre": chapitre,
-        "section": section
-    })
+    new_doc = Document(
+        page_content="Article " + numero + " : " + contenu,
+        metadata={
+            "numero": numero,
+            "titre": titre,
+            "livre": livre,
+            "chapitre": chapitre,
+            "section": section,
+        },
+    )
 
     docs.append(new_doc)
 
@@ -55,15 +58,14 @@ except:
 
 col = client.create_collection("code_civil")
 
-print(client.list_collections()) # Liste les collections pour vérifier qu'elle existe
+print(client.list_collections())  # Liste les collections pour vérifier qu'elle existe
 
 # Sauvegarder les embeddings dans la collection
 vectorstore = Chroma.from_documents(
     client=client,
-    documents=docs,                 # Data
-    embedding=embedding_function,    # Embedding model
-    persist_directory="./chroma_db" # Directory to save data
+    documents=docs,  # Data
+    embedding=embedding_function,  # Embedding model
+    persist_directory="./chroma_db",  # Directory to save data
 )
 
 print("initialisation bd terminée")
-

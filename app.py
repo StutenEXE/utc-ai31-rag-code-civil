@@ -1,24 +1,29 @@
 import streamlit as st
-import random
 from RAG import interroger_RAG
+
+# Initialisation de l'historique
+if "history" not in st.session_state:
+    st.session_state.history = []
 
 # Titre
 st.title("Questions sur le Code Civil")
 
-# Initialisation de l'historique
-if 'history' not in st.session_state:
+# Bouton pour nettoyer l'historique
+if st.button("Nettoyer l'historique", key="clear_button"):
     st.session_state.history = []
+
 
 def generate_response(requete):
     return interroger_RAG(requete)
 
+
 # Conteneur pour l'historique
 chat_container = st.container()
 
-# Champ de saisie pour l'utilisateur
-with st.form(key='requete', clear_on_submit=True):
-    requete = st.text_input("Vous : ", key='entree')
-    submit_button = st.form_submit_button(label='Envoyer')
+
+with st.form(key="requete", clear_on_submit=True):
+    requete = st.text_input("Requête sur le Code Civil : ", key="entree")
+    submit_button = st.form_submit_button(label="Envoyer")
 
 if submit_button and requete:
     # Ajouter l'entrée de l'utilisateur à l'historique
@@ -28,7 +33,47 @@ if submit_button and requete:
     response = generate_response(requete)
     st.session_state.history.append(("Conseillère Code Civil", response))
 
-# Afficher l'historique
+
+# CSS custom pour que les messages soient alignés à droite ou à gauche selon l'auteur
+st.markdown(
+    """
+    <style>
+    .message-container {
+        display: flex;
+        margin-bottom: 10px;
+    }
+    .message-odd {
+        justify-content: flex-end;
+        text-align: right;
+    }
+    .message-even {
+        justify-content: flex-start;
+        text-align: left;
+    }
+    .message {
+        text-align: left;
+        max-width: 70%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #606060;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# Display the chat history with styling
 with chat_container:
-    for speaker, message in st.session_state.history:
-        st.text(f"{speaker} : {message}")
+    for i, (speaker, message) in enumerate(st.session_state.history):
+        alignment_class = "message-odd" if i % 2 == 0 else "message-even"
+        st.markdown(
+            f"""
+            <div class="message-container {alignment_class}">
+                <div class="message">
+                    <h5>{speaker}</h5>
+                    {message}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
