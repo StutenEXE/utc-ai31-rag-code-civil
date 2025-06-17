@@ -95,23 +95,22 @@ class RAGEvaluator:
     @staticmethod
     def print_metrics(metrics):
         metric_explanations = {
-            "BLEU": "BLEU measures the overlap between the generated output and reference text based on n-grams. Penalizes short answers. Higher scores indicate better match. Score : {v:.4f} [0, 100]",
-            "ROUGE-1": "ROUGE-1 measures the overlap of unigrams between the generated output and reference text. Recall oriented. Higher scores indicate better match. Score : {v:.4f} [0, 1]",
-            "ROUGE-2": "ROUGE-2 measures the overlap of bigrams between the generated output and reference text. Higher scores indicate better match. Score : {v:.4f} [0, 1]",
-            "ROUGE-L": "ROUGE-L measures the longest common subsequence (LCS) between the generated output and reference text. Higher scores indicate better match. Score : {v:.4f} [0, 1]",
+            "BLEU": "Score : {v:.4f} [0, 100] ; BLEU measures the overlap between the generated output and reference text based on n-grams. Penalizes short answers. Higher scores indicate better match.",
+            "ROUGE-1": "Score : {v:.4f} [0, 1] ; ROUGE-1 measures the overlap of unigrams between the generated output and reference text. Recall oriented. Higher scores indicate better match.",
+            "ROUGE-2": "Score : {v:.4f} [0, 1] ; ROUGE-2 measures the overlap of bigrams between the generated output and reference text. Higher scores indicate better match.",
+            "ROUGE-L": "Score : {v:.4f} [0, 1] ; ROUGE-L measures the longest common subsequence (LCS) between the generated output and reference text. Higher scores indicate better match.",
             "BERT": (
                 "BERTScore evaluates the semantic similarity between the generated output and reference text using BERT embeddings. "
                 "Is based on contextual embeddings.\n"
-                "**BERT Precision** (cosine similarity of tokens) : {bert_p:.4f} [0, 1]\n"
-                "**BERT Recall** (cosine similarity of tokens) : {bert_r:.4f} [0, 1]\n"
-                "**BERT F1 Score** (cosine similarity of tokens) : {bert_f1:.4f} [0, 1]"
+                "**BERT Precision** : {bert_p:.4f} [0, 1] (cosine similarity of tokens) \n"
+                "**BERT Recall** : {bert_r:.4f} [0, 1] (cosine similarity of tokens)\n"
+                "**BERT F1 Score** : {bert_f1:.4f} [0, 1] (cosine similarity of tokens)"
             ),
             "Perplexity": (
-                "Perplexity measures how well a language model predicts a sequence. "
-                "Lower values indicate better predictability. Score : {v:.4f} [1, inf[ "
-                "https://medium.com/@shubhamsd100/understanding-perplexity-in-language-models-a-detailed-exploration-2108b6ab85af"
+                "Score : {v:.4f} [1, inf[ ; Perplexity measures how well a language model"
+                "predicts a sequence. Lower values indicate better predictability."
             ),
-            "Diversity": "Diversity measures the uniqueness of bigrams in the generated output. Higher values indicate more diverse and varied output (we want lower). Score : {v:.4f} [0, 1] (?)",
+            "Diversity": "Score : {v:.4f} [0, 1] ; Diversity measures the uniqueness of bigrams in the generated output. Higher values indicate more diverse and varied output (we want lower).",
         }
         print("===== EVALUATION RAG =====")
         bert_passed = False
