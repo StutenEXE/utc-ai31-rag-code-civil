@@ -6,19 +6,21 @@ from RAG import interroger_RAG
 st.title("Questions sur le Code Civil")
 
 # Initialisation de l'historique
-if 'history' not in st.session_state:
+if "history" not in st.session_state:
     st.session_state.history = []
+
 
 def generate_response(requete):
     return interroger_RAG(requete)
+
 
 # Conteneur pour l'historique
 chat_container = st.container()
 
 # Champ de saisie pour l'utilisateur
-with st.form(key='requete', clear_on_submit=True):
-    requete = st.text_input("Vous : ", key='entree')
-    submit_button = st.form_submit_button(label='Envoyer')
+with st.form(key="requete", clear_on_submit=True):
+    requete = st.text_input("Vous : ", key="entree")
+    submit_button = st.form_submit_button(label="Envoyer")
 
 if submit_button and requete:
     # Ajouter l'entrée de l'utilisateur à l'historique
