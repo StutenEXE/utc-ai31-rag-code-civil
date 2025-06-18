@@ -40,12 +40,12 @@ La transformation du contenu txt en format XML est effectuée dans le fichier `e
 ```
 <code_civil>
     <article>
-        <numero></numero> // obligatoire
-        <titre></titre> // optionnel
-        <livre></livre> // optionnel
-        <chapitre></chapitre> // optionnel
-        <section></section> // optionnel
-        <contenu></contenu> // obligatoire
+        <numero></numero>
+        <titre></titre>
+        <livre></livre>
+        <chapitre></chapitre>
+        <section></section>
+        <contenu></contenu>
     </article>
 </code_civil>
 ```
