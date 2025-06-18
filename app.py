@@ -31,7 +31,7 @@ if submit_button and requete:
 
     # Générer une réponse du RAG
     response = generate_response(requete)
-    st.session_state.history.append(("Conseillère Code Civil", response))
+    st.session_state.history.append(("Conseiller Code Civil", response))
 
 
 # CSS custom pour que les messages soient alignés à droite ou à gauche selon l'auteur
@@ -52,7 +52,7 @@ st.markdown(
     }
     .message {
         text-align: left;
-        max-width: 70%;
+        max-width: 80%;
         padding: 10px;
         border-radius: 10px;
         border: 1px solid #606060;
