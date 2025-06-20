@@ -71,7 +71,7 @@ with chat_container:
             <div class="message-container {alignment_class}">
                 <div class="message">
                     <h5>{speaker}</h5>
-                    {message}
+                    <p>{message}</p>
                 </div>
             </div>
             """,
