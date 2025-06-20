@@ -31,7 +31,7 @@ if submit_button and requete:
 
     # Générer une réponse du RAG
     response = generate_response(requete)
-    st.session_state.history.append(("Conseillère Code Civil", response))
+    st.session_state.history.append(("Conseiller Code Civil", response))
 
 
 # CSS custom pour que les messages soient alignés à droite ou à gauche selon l'auteur
