@@ -66,7 +66,6 @@ Afin de protéger les secrets de l'application, nous ne partageons pas le fichie
 Ce fichier doit être créé à la **racine du projet** et doit contenir les informations suivantes :
 
 ```env
-LEGI_API_KEY=api_key
 GEMINI_API_KEY=api_key
 ```
 ### Lancer l'application streamlit
