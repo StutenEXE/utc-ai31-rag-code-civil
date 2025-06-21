@@ -17,8 +17,7 @@ Le projet consiste à créer un RAG. Nous choisissons de créer un RAG capable d
 Pour faire fonctionner le projet, vous aurez besoin d'installer des bibliothèques Python grâce aux commandes suivantes :
 
 ```
-python -m pip install langchain-core langchain langchain-google-genai -U langchain-community chromadb
-python -m pip install bs4 pypdf streamlit torch sacrebleu rouge_score bert_score transformers nltk
+python -m pip install langchain-core langchain langchain-google-genai -U langchain-community chromadb bs4 pypdf streamlit torch sacrebleu rouge_score bert_score transformers nltk protobuf=20.3.*
 ```
 
 ### Organisation des secrets
