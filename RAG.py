@@ -109,11 +109,11 @@ def interroger_RAG(requete):
     # Interrogation du llm avec la requête
     res = qa.invoke({"query": requete})
     # Extraction de la réponse et du contexte
-    anwser = res["result"]
+    answer = res["result"]
     context = " ".join([d.page_content for d in res["source_documents"]])
     # Evaluation de la réponse
     rag_evaluator = RAGEvaluator()
-    evaluation = rag_evaluator.evaluate_all(anwser, context)
+    evaluation = rag_evaluator.evaluate_all(answer, context)
     rag_evaluator.print_metrics(evaluation)
     # Affichage de la réponse
-    return anwser
+    return answer

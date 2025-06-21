@@ -70,6 +70,8 @@ def main():
     i = 0
     len_code = len(contenu_code_civil)
 
+    nb_articles = 0
+
     while i < len_code:
 
         if contenu_code_civil[i].startswith("Livre"):
@@ -119,11 +121,13 @@ def main():
                 i += 1
 
             enregistrer_article_xml(corpus, article)
+            nb_articles += 1
             article["contenu"], article["numero"] = "", ""
 
         i += 1
 
     enregistrer_corpus_xml(corpus, "./corpus/corpus_code_civil.xml")
+    print(nb_articles, "articles dans le Code Civil")
 
 
 main()

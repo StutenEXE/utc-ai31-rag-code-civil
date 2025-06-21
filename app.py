@@ -12,11 +12,6 @@ st.title("Questions sur le Code Civil")
 if st.button("Nettoyer l'historique", key="clear_button"):
     st.session_state.history = []
 
-
-def generate_response(requete):
-    return interroger_RAG(requete)
-
-
 # Conteneur pour l'historique
 chat_container = st.container()
 
@@ -30,7 +25,7 @@ if submit_button and requete:
     st.session_state.history.append(("Vous", requete))
 
     # Générer une réponse du RAG
-    response = generate_response(requete)
+    response = interroger_RAG(requete)
     st.session_state.history.append(("Conseiller Code Civil", response))
 
 
@@ -71,7 +66,7 @@ with chat_container:
             <div class="message-container {alignment_class}">
                 <div class="message">
                     <h5>{speaker}</h5>
-                    {message}
+                    <p>{message}</p>
                 </div>
             </div>
             """,
