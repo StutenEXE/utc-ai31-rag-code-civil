@@ -47,7 +47,7 @@ st.markdown(
     }
     .message {
         text-align: left;
-        max-width: 70%;
+        max-width: 80%;
         padding: 10px;
         border-radius: 10px;
         border: 1px solid #606060;

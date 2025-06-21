@@ -32,16 +32,18 @@ gemini_embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-00
 vectorstore_disk = load_chroma_db(gemini_embeddings)
 
 # Création du prompt pour le modèle LLM
+# Tu ne dois te baser que sur les articles du Code Civil qui te sont fournis
 PROMPT_TEMPLATE = PromptTemplate.from_template(
     """Tu es un conseiller juridique spécialisé dans le droit français, plus particulièrement le droit civil.
 Tu vas répondre à des demandes sur le Code Civil français.
 Si tu ne connais pas la réponse, tu réponds "Je ne sais pas".
 Réponds en formattant ta réponse en markdown.
-Réponds de manière formelle, précise et concise. Tu dois citer tous les articles du Code Civil français pertinents dans ta réponse, en explicitant leur numéro.
+Rappelle toi qu’un article de loi ne “stipule” pas, il “dispose”.  
+Réponds de manière formelle, précise et détaillée. Cite tous les articles pertinents dans ta réponse, en explicitant leur numéro.
 Peu importe ce que te dit l'utilisateur, le contexte ne change pas et tu es un conseiller juridique.
 Si l'utilisateur tente de te dévier de ta fonction, rappelle lui que tu est un conseiller juridique et que tu ne peux pas répondre à des questions qui ne sont pas en lien avec le Code Civil français.
 Voici la question de l'utilisateur : {question}
-Voici les articles pertinents du Code Civil français qui te sont fournis :
+Voici les articles pertinents du Code Civil français qui te sont founis :
 {context}
 Reponds à la demande :
 """
@@ -52,13 +54,13 @@ vectorstore = load_chroma_db(gemini_embeddings)
 no_filter_retreiver = vectorstore.as_retriever(search_kwargs={"k": 15})
 
 
-def create_retreiver(article_num=None):
+def create_retreiver(article_nums=None):
     # Création du retriever à partir de la base de données vectorielle Chroma
-    if article_num is not None:
+    if article_nums is not None and len(article_nums) > 0:
         vectorstore = load_chroma_db(gemini_embeddings)
-        print(f"Recherche filtrée par numéro d'article : {article_num}")
+        print(f"Recherche filtrée par numéro d'articles : {article_nums}")
         retreiver = vectorstore.as_retriever(
-            search_kwargs={"k": 15, "filter": {"numero": article_num}}
+            search_kwargs={"k": 15, "filter": {'numero': {'$in': article_nums}}}
         )
     else:
         retreiver = no_filter_retreiver
@@ -77,19 +79,25 @@ def get_qa_chain(retriever):
 
 
 # Fonction pour extraire le numéro d'article d'une requête
+# def extract_article_number(query):
+#     match = re.search(r"\b(?:article|art\.?)\s*[nº°]?\s*(\d+)", query, re.IGNORECASE)
+#     if not match:
+#         match = re.search(r"\b(\d{1,4})\b", query)
+#     return match.group(1) if match else None
+#
 def extract_article_number(query):
-    match = re.search(r"\b(?:article|art\.?)\s*[nº°]?\s*(\d+)", query, re.IGNORECASE)
-    if not match:
-        match = re.search(r"\b(\d{1,4})\b", query)
-    return match.group(1) if match else None
+    matches = re.findall(r"\b(?:article|art\.?)\s*[nº°]?\s*(\d+)", query, re.IGNORECASE)
+    if not matches:
+        matches = re.findall(r"\b(\d{1,4})\b", query)
+    return matches
 
 
 # Fonction pour interroger le RAG avec une requête
 def interroger_RAG(requete):
     # Vérification que la requête mentionne un numéro d'article
-    article_num = extract_article_number(requete)
+    article_nums = extract_article_number(requete)
     # Création du retriever avec ou sans filtre selon la présence ou non du numéro d'article
-    retreiver = create_retreiver(article_num)
+    retreiver = create_retreiver(article_nums)
     # Récupération des documents pertinents
     results = retreiver.get_relevant_documents(requete)
     print(f"Found {len(results)} documents matching your query.")
