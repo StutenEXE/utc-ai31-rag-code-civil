@@ -70,10 +70,4 @@ vectorstore = Chroma.from_documents(
     persist_directory="./chroma_db",  # Directory to save data
 )
 
-# Persister l'information
-vectorstore_disk = Chroma(
-    persist_directory="./chroma_db",       # Directory of db
-    embedding_function=embedding_function   # Embedding model
-)
-
 print("initialisation bd terminée")
