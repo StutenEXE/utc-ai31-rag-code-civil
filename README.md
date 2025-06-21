@@ -29,6 +29,13 @@ Ce fichier doit être créé à la **racine du projet** et doit contenir les inf
 ```env
 GEMINI_API_KEY=api_key
 ```
+
+### Créer le corpus
+Exécuter le script `extraire_texte_pdf_en_txt.py` puis exécuter le script `enregistrer_corpus.py`.
+
+### Initialiser ChromaDB
+Exécuter le script `init_chroma_db.py`.
+
 ### Lancer l'application streamlit
 Afin d'utiliser le RAG, il faut lancer l'application Streamlit.
 Pour ce faire, se placer à la racine du projet, dans un terminal :
